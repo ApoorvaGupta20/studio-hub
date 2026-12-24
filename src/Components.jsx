@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Button, Input, Tag, Card, Row, Tabs, Empty, Alert } from "./ui";
+import { Button, Input, Tag, Card, Row, Tabs, Empty, Alert, Stamp, Slate } from "./ui";
 
 export default function Components() {
   const [tab, setTab] = useState("Projects");
@@ -26,6 +26,12 @@ export default function Components() {
       <Tabs items={["Projects", "Clients", "Finance"]} active={tab} onChange={setTab} />
       <Empty>Nothing needs attention here.</Empty>
       <Alert tone="danger">Invoice is 12 days overdue.</Alert>
+            <Slate title="Today" facts={[["Date", "20 Nov"], ["Calls", 1], ["Urgent", 3]]} />
+      <div style={{ display: "flex", gap: "var(--space-4)" }}>
+        <Stamp>Late</Stamp>
+        <Stamp tone="accent">Today</Stamp>
+        <Stamp tone="success">Wrapped</Stamp>
+      </div>
     </div>
   );
 }

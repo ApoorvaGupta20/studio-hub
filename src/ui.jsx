@@ -47,3 +47,23 @@ export const Empty = ({ children }) => <p className="empty">{children}</p>;
 export const Alert = ({ tone = "accent", children }) => (
   <div className={`alert tone-${tone}`} role="status">{children}</div>
 );
+export const Stamp = ({ tone = "danger", children }) => (
+  <span className={`stamp tone-${tone}`}>{children}</span>
+);
+
+export const Slate = ({ title, facts }) => (
+  <header className="slate">
+    <div className="slate-stripes" aria-hidden="true" />
+    <div className="slate-body">
+      <h1>{title}</h1>
+      <dl>
+        {facts.map(([label, value]) => (
+          <div key={label}>
+            <dt>{label}</dt>
+            <dd>{value}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </header>
+);
