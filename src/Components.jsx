@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Button, Input, Tag, Card, Row, Tabs, Empty, Alert, Stamp, Slate } from "./ui";
+import { Button, Input, Tag, Card, Row, Tabs, Empty, Alert, Stamp, Slate,TextArea } from "./ui";
 
 export default function Components() {
   const [tab, setTab] = useState("Projects");
@@ -12,6 +12,7 @@ export default function Components() {
         <Button variant="secondary">Secondary</Button>
       </div>
       <Input label="Search" placeholder="Type here" />
+            <TextArea label="Message" rows={3} placeholder="Write here" />
       <div style={{ display: "flex", flexWrap: "wrap", gap: "var(--space-2)" }}>
         <Tag>Draft</Tag>
         <Tag tone="accent">Waiting on client</Tag>

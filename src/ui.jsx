@@ -69,3 +69,9 @@ export const Slate = ({ title, facts }) => (
 );
 export const Stack = ({ children }) => <div className="stack">{children}</div>;
 export const Grid = ({ children }) => <div className="grid">{children}</div>;
+export const TextArea = ({ label, ...props }) => (
+  <label className="field field-wide">
+    <span>{label}</span>
+    <textarea {...props} />
+  </label>
+);

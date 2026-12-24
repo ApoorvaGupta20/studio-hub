@@ -1,6 +1,7 @@
 import { TODAY, clients, projects, invoices, candidates, deals } from "../data";
 import { Slate, Stack, Grid, Card, Row, Stamp, Tag, Tabs, Alert, Empty } from "../ui";
 import { days, date, money } from "../format";
+import FollowUp from "./FollowUp";
 
 export default function Client({ name, onPick, full }) {
   const client = clients.find((c) => c.name === name);
@@ -29,6 +30,8 @@ export default function Client({ name, onPick, full }) {
       </Alert>
 
       <Slate title={name} facts={[["Contact", client.contact], ["Call", date(client.callDate)]]} />
+            <FollowUp key={`${name}-${full}`} client={client} tell={tell} ask={ask}
+        overdue={full ? mine(invoices).filter((i) => !i.paid && i.due < TODAY) : []} />
 
       <Grid>
         <Card title="Tell them">
