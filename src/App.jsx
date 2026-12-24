@@ -1,9 +1,10 @@
 import { useState } from "react";
 import Design from "./pages/Design";
-import { Tabs, Empty } from "./ui";
+import { Tabs } from "./ui";
 import "./app.css";
 import Home from "./pages/Home";
 import Client from "./pages/Client";
+import Section from "./pages/Section";
 
 const VIEWS = {
   Producer: ["Home", "Projects", "Clients", "Finance", "Hiring", "Sales", "Design system"],
@@ -49,10 +50,7 @@ export default function App() {
           ) : page === "Clients" ? (
             <Client name={client} onPick={setClient} full={view === "Producer"} />
           ) : (
-            <>
-              <h1>{page}</h1>
-              <Empty>This page is coming next.</Empty>
-            </>
+                       <Section key={page} name={page} />
           )}
         </main>
       )}
