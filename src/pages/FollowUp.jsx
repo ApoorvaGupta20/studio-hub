@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { TODAY } from "../data";
 import { Card, Row, Stack, TextArea, Button } from "../ui";
-import { date, money } from "../format";
+import { date, money, days } from "../format";
 
 function draft(client, tell, ask, overdue) {
   const lines = [`Hi ${client.contact.split(" ")[0]},`, "", "A quick update from our side."];
@@ -32,13 +32,18 @@ export default function FollowUp({ client, tell, ask, overdue }) {
   const [text, setText] = useState(null);
   const [status, setStatus] = useState("Copy");
 
-    if (text === null) {
-    const approvals = `${ask.length} approval${ask.length === 1 ? "" : "s"} to chase`;
-    const payments = overdue.length ? ` · ${overdue.length} overdue payment` : "";
+      if (text === null) {
+    const who = client.contact.split(" ")[0];
+    const oldest = [...ask].sort((a, b) => a.since.localeCompare(b.since))[0];
+    const title = oldest
+      ? `${who} hasn't approved ${oldest.title} (${days(oldest.since)} days)`
+      : `Send ${who} an update after the call`;
     return (
       <Card>
-        <Row title="Send a follow-up in one click" meta={`Message written from this page · ${approvals}${payments}`}>
-          <Button onClick={() => setText(draft(client, tell, ask, overdue))}>Draft follow-up</Button>
+        <Row title={title} meta="We'll write the message, with your update and any overdue payment.">
+          <Button onClick={() => setText(draft(client, tell, ask, overdue))}>
+            {oldest ? "Write reminder" : "Write update"}
+          </Button>
         </Row>
       </Card>
     );
@@ -54,7 +59,7 @@ export default function FollowUp({ client, tell, ask, overdue }) {
   }
 
   return (
-    <Card title="Follow-up message">
+        <Card title={`Message to ${client.contact}`}>
       <Stack>
         <TextArea label="Edit before sending" rows={12} value={text}
           onChange={(e) => { setText(e.target.value); setStatus("Copy"); }} />
