@@ -27,7 +27,7 @@ const PAGES = {
   Hiring: candidates.map((c) => ({
     id: c.id,
     title: `${c.name} · ${c.role}`,
-    meta: `${c.client || "Studio team"} · next step ${date(c.next)}`,
+        meta: `Studio hire · ${c.stage} · next step ${date(c.next)}${c.client ? ` · will support ${c.client}` : ""}`,
     urgent: c.next <= TODAY,
     tag: c.next <= TODAY ? late(c.next) : <Tag>{c.stage}</Tag>,
   })),

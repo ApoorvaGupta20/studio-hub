@@ -57,12 +57,12 @@ export default function Client({ name, onPick, full }) {
 
       {full && (
         <Grid>
-          <Card title="Hiring for this client">
+         <Card title="Extra help coming for their work">
             {list(mine(candidates), (c) => (
               <Row key={c.id} title={`${c.name} · ${c.role}`} meta={`Next step ${date(c.next)}`}>
                 <Tag>{c.stage}</Tag>
               </Row>
-            ), "No open roles.")}
+            ), "No open roles.(Current Team is covering their work")}
           </Card>
 
           <Card title="Sales">
