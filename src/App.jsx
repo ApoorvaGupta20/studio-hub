@@ -1,3 +1,4 @@
+import Components from "./Components";
 const colours = ["page", "surface", "rule", "ink", "muted", "accent", "danger", "success"];
 const sizes = ["sm", "md", "lg", "xl", "2xl"];
 const spaces = [1, 2, 3, 4, 5, 6];
@@ -29,6 +30,7 @@ export default function App() {
           <div style={{ width: `var(--space-${n})`, height: 16, background: "var(--accent)" }} />
         </div>
       ))}
+      <Components />
     </main>
   );
 }

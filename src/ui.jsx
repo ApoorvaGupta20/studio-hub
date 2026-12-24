@@ -1,0 +1,49 @@
+import "./ui.css";
+
+export const Button = ({ variant = "primary", ...props }) => (
+  <button type="button" className={`btn btn-${variant}`} {...props} />
+);
+
+export const Input = ({ label, ...props }) => (
+  <label className="field">
+    <span>{label}</span>
+    <input {...props} />
+  </label>
+);
+
+export const Tag = ({ tone = "neutral", children }) => (
+  <span className={`tag tone-${tone}`}>{children}</span>
+);
+
+export const Card = ({ title, children }) => (
+  <section className="card">
+    {title && <h2>{title}</h2>}
+    {children}
+  </section>
+);
+
+export const Row = ({ title, meta, children }) => (
+  <div className="row">
+    <div>
+      <div>{title}</div>
+      <small>{meta}</small>
+    </div>
+    {children}
+  </div>
+);
+
+export const Tabs = ({ items, active, onChange }) => (
+  <div className="tabs">
+    {items.map((item) => (
+      <button type="button" key={item} aria-pressed={item === active} onClick={() => onChange(item)}>
+        {item}
+      </button>
+    ))}
+  </div>
+);
+
+export const Empty = ({ children }) => <p className="empty">{children}</p>;
+
+export const Alert = ({ tone = "accent", children }) => (
+  <div className={`alert tone-${tone}`} role="status">{children}</div>
+);

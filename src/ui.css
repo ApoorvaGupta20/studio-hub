@@ -1,0 +1,25 @@
+.btn { font: 500 var(--text-md) var(--sans); padding: var(--space-2) var(--space-4); border-radius: var(--radius); border: 1px solid var(--accent); cursor: pointer; }
+.btn-primary { background: var(--accent); color: var(--page); }
+.btn-secondary { background: transparent; color: var(--ink); }
+
+.field { display: inline-flex; flex-direction: column; gap: var(--space-1); }
+.field input { font: inherit; padding: var(--space-2) var(--space-3); background: var(--page); color: var(--ink); border: 1px solid var(--rule); border-radius: var(--radius); }
+
+.tag { display: inline-block; padding: var(--space-1) var(--space-3); border: 1px solid; border-radius: 99px; font-size: var(--text-sm); white-space: nowrap; }
+.tone-neutral { color: var(--muted); }
+.tone-accent { color: var(--accent); }
+.tone-danger { color: var(--danger); }
+.tone-success { color: var(--success); }
+
+.card { padding: var(--space-4); border: 1px solid var(--rule); border-radius: var(--radius); }
+
+.row { display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); padding: var(--space-3) 0; border-bottom: 1px solid var(--rule); }
+.row small { color: var(--muted); font-size: var(--text-sm); }
+
+.tabs { display: flex; flex-wrap: wrap; gap: var(--space-4); border-bottom: 1px solid var(--rule); }
+.tabs button { font: inherit; background: none; border: 0; border-bottom: 2px solid transparent; padding: var(--space-2) 0; color: var(--muted); cursor: pointer; }
+.tabs button[aria-pressed="true"] { color: var(--ink); border-bottom-color: var(--accent); }
+
+.empty { padding: var(--space-5); text-align: center; color: var(--muted); border: 1px dashed var(--rule); border-radius: var(--radius); }
+
+.alert { padding: var(--space-3) var(--space-4); border: 1px solid; border-left-width: 4px; border-radius: var(--radius); }
