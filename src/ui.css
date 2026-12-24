@@ -32,3 +32,5 @@
 .slate dl { display: flex; gap: var(--space-5); margin: 0; }
 .slate dt { font-size: var(--text-sm); color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; }
 .slate dd { margin: 0; font: var(--text-xl) var(--serif); }
+.stack { display: grid; gap: var(--space-5); }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: var(--space-4); align-items: start; }

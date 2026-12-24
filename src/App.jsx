@@ -2,6 +2,7 @@ import { useState } from "react";
 import Design from "./pages/Design";
 import { Tabs, Empty } from "./ui";
 import "./app.css";
+import Home from "./pages/Home";
 
 const VIEWS = {
   Producer: ["Home", "Projects", "Clients", "Finance", "Hiring", "Sales", "Design system"],
@@ -11,6 +12,12 @@ const VIEWS = {
 export default function App() {
   const [view, setView] = useState("Producer");
   const [page, setPage] = useState("Home");
+    const [client, setClient] = useState("Sunrise Foods");
+
+  function open(section, name) {
+    if (name) setClient(name);
+    setPage(section);
+  }
 
   function changeView(next) {
     setView(next);
@@ -32,12 +39,18 @@ export default function App() {
         <Tabs items={Object.keys(VIEWS)} active={view} onChange={changeView} />
       </aside>
 
-      {page === "Design system" ? (
+        {page === "Design system" ? (
         <Design />
       ) : (
         <main className="content">
-          <h1>{page}</h1>
-          <Empty>Ye page abhi banega.</Empty>
+          {page === "Home" ? (
+            <Home onOpen={open} />
+          ) : (
+            <>
+              <h1>{page}</h1>
+              <Empty>This page is coming next.</Empty>
+            </>
+          )}
         </main>
       )}
     </div>

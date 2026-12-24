@@ -67,3 +67,5 @@ export const Slate = ({ title, facts }) => (
     </div>
   </header>
 );
+export const Stack = ({ children }) => <div className="stack">{children}</div>;
+export const Grid = ({ children }) => <div className="grid">{children}</div>;

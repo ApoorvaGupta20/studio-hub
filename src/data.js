@@ -10,10 +10,10 @@ export const clients = [
 ];
 
 export const projects = [
-  { id: "WRD-201", client: "Sunrise Foods", title: "Sunrise Chai launch reel", due: "2026-11-20", owner: "Pranav Shah", waitingOn: "us", done: false },
-  { id: "WRD-202", client: "Sunrise Foods", title: "Sunrise Oats storyboard", due: "2026-11-18", owner: "Sana Dutt", waitingOn: "client", done: false },
-  { id: "WRD-203", client: "Kestrel Motors", title: "Kestrel EV 30s film", due: "2026-11-17", owner: "Jia Tan", waitingOn: "us", done: false },
-  { id: "WRD-204", client: "Bloom Skincare", title: "Bloom Glow script", due: "2026-11-25", owner: "Mihir Kapoor", waitingOn: "client", done: false },
+  { id: "WRD-201", client: "Sunrise Foods", title: "Sunrise Chai launch reel", due: "2026-11-20", owner: "Pranav Shah", waitingOn: "us", since: "2026-11-18", done: false },
+  { id: "WRD-202", client: "Sunrise Foods", title: "Sunrise Oats storyboard", due: "2026-11-18", owner: "Sana Dutt", waitingOn: "client", since: "2026-11-16", done: false },
+  { id: "WRD-203", client: "Kestrel Motors", title: "Kestrel EV 30s film", due: "2026-11-17", owner: "Jia Tan", waitingOn: "us", since: "2026-11-13", done: false },
+  { id: "WRD-204", client: "Bloom Skincare", title: "Bloom Glow script", due: "2026-11-25", owner: "Mihir Kapoor", waitingOn: "client", since: "2026-11-14", done: false },
   { id: "WRD-205", client: "Kestrel Motors", title: "Kestrel EV thumbnails", due: "2026-11-12", owner: "Neha Verma", waitingOn: null, done: true },
 ];
 
