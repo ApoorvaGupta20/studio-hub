@@ -1,6 +1,6 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Design from "./pages/Design";
-import { Tabs } from "./ui";
+import { Tabs, Button } from "./ui";
 import "./app.css";
 import Home from "./pages/Home";
 import Client from "./pages/Client";
@@ -14,7 +14,19 @@ const VIEWS = {
 export default function App() {
   const [view, setView] = useState("Producer");
   const [page, setPage] = useState("Home");
-    const [client, setClient] = useState("Sunrise Foods");
+  const [client, setClient] = useState("Sunrise Foods");
+  const [theme, setTheme] = useState(() => {
+    try {
+      const saved = localStorage.getItem("theme");
+      if (saved) return saved;
+    } catch {}
+    return matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  });
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    try { localStorage.setItem("theme", theme); } catch {}
+  }, [theme]);
 
   function open(section, name) {
     if (name) setClient(name);
@@ -39,6 +51,9 @@ export default function App() {
         </nav>
         <small>View as</small>
         <Tabs items={Object.keys(VIEWS)} active={view} onChange={changeView} />
+                <Button variant="secondary" onClick={() => setTheme(theme === "dark" ? "light" : "dark")}>
+          {theme === "dark" ? "Light" : "Dark"}
+        </Button>
       </aside>
 
         {page === "Design system" ? (
