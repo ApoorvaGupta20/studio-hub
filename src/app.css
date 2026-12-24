@@ -15,3 +15,7 @@
   .sidebar nav button { white-space: nowrap; }
   .content { padding: var(--space-4); }
 }
+@media (max-width: 800px) {
+  .sidebar nav { flex-wrap: wrap; overflow-x: visible; }
+  .sidebar nav button { padding: var(--space-1) var(--space-2); }
+}

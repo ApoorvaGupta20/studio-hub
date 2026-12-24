@@ -42,3 +42,4 @@
   .slate dt { font-size: 10px; }
   .slate dd { font-size: var(--text-lg); }
 }
+.btn { white-space: nowrap; }
