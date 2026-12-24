@@ -51,11 +51,13 @@ export default function App() {
         </nav>
         <small>View as</small>
         <Tabs items={Object.keys(VIEWS)} active={view} onChange={changeView} />
-                <Button variant="secondary" onClick={() => setTheme(theme === "dark" ? "light" : "dark")}>
-          {theme === "dark" ? "Light" : "Dark"}
-        </Button>
       </aside>
-
+      <div className="page">
+        <div className="topbar">
+          <Button variant="secondary" aria-label="Switch light or dark theme" onClick={() => setTheme(theme === "dark" ? "light" : "dark")}>
+            {theme === "dark" ? "☾ Dark" : "☀ Light"}
+          </Button>
+        </div>
         {page === "Design system" ? (
         <Design />
       ) : (
@@ -69,6 +71,7 @@ export default function App() {
           )}
         </main>
       )}
+    </div>
     </div>
   );
 }

@@ -19,3 +19,10 @@
   .sidebar nav { flex-wrap: wrap; overflow-x: visible; }
   .sidebar nav button { padding: var(--space-1) var(--space-2); }
 }
+.page { flex: 1; min-width: 0; }
+.topbar { display: flex; justify-content: flex-end; padding: var(--space-4) var(--space-6) 0; }
+.page .content { padding-top: var(--space-3); }
+
+@media (max-width: 800px) {
+  .topbar { padding: var(--space-2) var(--space-4) 0; }
+}
