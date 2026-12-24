@@ -34,3 +34,11 @@
 .slate dd { margin: 0; font: var(--text-xl) var(--serif); }
 .stack { display: grid; gap: var(--space-5); }
 .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: var(--space-4); align-items: start; }
+.alert .row { border: 0; padding: 0; }
+@media (max-width: 800px) {
+  .slate-stripes { height: 8px; }
+  .slate-body { gap: var(--space-2); padding: var(--space-3) var(--space-4); }
+  .slate h1 { font-size: var(--text-xl); }
+  .slate dt { font-size: 10px; }
+  .slate dd { font-size: var(--text-lg); }
+}

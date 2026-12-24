@@ -23,13 +23,12 @@ export default function Client({ name, onPick, full }) {
   return (
     <Stack>
       <Tabs items={clients.map((c) => c.name)} active={name} onChange={onPick} />
-
-      <Slate title={name} facts={[["Contact", client.contact], ["Call", date(client.callDate)]]} />
-
-      <Alert>
+        <Alert>
         <strong>{msg.from}</strong> · {age === 0 ? "today" : `${age} day${age > 1 ? "s" : ""} ago`}
         <div>"{msg.text}"</div>
       </Alert>
+
+      <Slate title={name} facts={[["Contact", client.contact], ["Call", date(client.callDate)]]} />
 
       <Grid>
         <Card title="Tell them">
