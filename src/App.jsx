@@ -3,6 +3,7 @@ import Design from "./pages/Design";
 import { Tabs, Empty } from "./ui";
 import "./app.css";
 import Home from "./pages/Home";
+import Client from "./pages/Client";
 
 const VIEWS = {
   Producer: ["Home", "Projects", "Clients", "Finance", "Hiring", "Sales", "Design system"],
@@ -43,8 +44,10 @@ export default function App() {
         <Design />
       ) : (
         <main className="content">
-          {page === "Home" ? (
+                    {page === "Home" ? (
             <Home onOpen={open} />
+          ) : page === "Clients" ? (
+            <Client name={client} onPick={setClient} full={view === "Producer"} />
           ) : (
             <>
               <h1>{page}</h1>

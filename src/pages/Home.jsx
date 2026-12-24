@@ -1,9 +1,6 @@
 import { TODAY, clients, projects, invoices, candidates, deals } from "../data";
 import { Slate, Stack, Grid, Card, Row, Stamp, Tag, Button, Alert, Empty } from "../ui";
-
-const days = (from) => Math.round((new Date(TODAY) - new Date(from)) / 86400000);
-const date = (iso) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short" });
-const money = (n) => "₹" + n.toLocaleString("en-IN");
+import { days, date, money } from "../format";
 
 function getActions() {
   const list = [];
