@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { TODAY } from "../data";
-import { Card, Stack, TextArea, Button } from "../ui";
+import { Card, Row, Stack, TextArea, Button } from "../ui";
 import { date, money } from "../format";
 
 function draft(client, tell, ask, overdue) {
@@ -32,11 +32,15 @@ export default function FollowUp({ client, tell, ask, overdue }) {
   const [text, setText] = useState(null);
   const [status, setStatus] = useState("Copy");
 
-  if (text === null) {
+    if (text === null) {
+    const approvals = `${ask.length} approval${ask.length === 1 ? "" : "s"} to chase`;
+    const payments = overdue.length ? ` · ${overdue.length} overdue payment` : "";
     return (
-      <div>
-        <Button onClick={() => setText(draft(client, tell, ask, overdue))}>Draft follow-up</Button>
-      </div>
+      <Card>
+        <Row title="Send a follow-up in one click" meta={`Message written from this page · ${approvals}${payments}`}>
+          <Button onClick={() => setText(draft(client, tell, ask, overdue))}>Draft follow-up</Button>
+        </Row>
+      </Card>
     );
   }
 

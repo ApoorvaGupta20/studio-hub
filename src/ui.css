@@ -45,3 +45,4 @@
 .btn { white-space: nowrap; }
 .field-wide { display: flex; }
 .field textarea { font: inherit; width: 100%; resize: vertical; padding: var(--space-3); background: var(--page); color: var(--ink); border: 1px solid var(--rule); border-radius: var(--radius); }
+.card > .row:last-child { border-bottom: 0; padding-bottom: 0; }
